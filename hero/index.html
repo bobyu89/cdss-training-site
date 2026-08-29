@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>cdss-training landing hero — 混沌到證據</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#FDFBF9; --card:#FFFFFF; --ink:#4A4441; --ink2:#6B5F5B; --muted:#8A827E;
+    --accent:#A1887F; --accent-deep:#6F5A52; --accent-soft:#EDE5E0; --line:#D7CCC8;
+    --dark:#3B3532; --dark2:#332E2B;
+    --disp:Manrope,'Noto Sans TC',sans-serif;
+    --body:Inter,'Noto Sans TC',sans-serif;
+    --mono:'JetBrains Mono','Noto Sans TC',monospace;
+  }
+  body{margin:0;background:var(--bg);font-family:var(--body)}
+  #root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+
+  /* 世界：三個區域橫向串接，攝影機平移穿過 */
+  #world{position:absolute;top:0;left:0;width:5760px;height:1080px;
+    background:linear-gradient(90deg,
+      #FDFBF9 0%, #FDFBF9 40%, #F7F3EF 55%, #EDE5E0 66%,
+      #C9BCB4 74%, #7A6F6A 84%, #453E3B 93%, #35302D 100%);}
+  .zone{position:absolute;top:0;width:1920px;height:1080px}
+  #z1{left:0} #z2{left:1920px} #z3{left:3840px}
+
+  /* Zone 1 — 臨床資訊的混沌 */
+  .frag{position:absolute;font-family:var(--body);color:var(--ink2);
+        background:rgba(255,255,255,.72);border-radius:10px;padding:12px 20px;
+        font-size:26px;white-space:nowrap;box-shadow:0 6px 20px rgba(74,68,65,.07)}
+  .frag.mono{font-family:var(--mono);font-size:24px;color:var(--ink)}
+  .frag.dim{color:var(--ink2);background:rgba(255,255,255,.66);font-size:23px}
+
+  /* Zone 2 — 六站結構 */
+  .rail{position:absolute;left:110px;top:782px;width:1700px;height:3px;background:var(--line);
+        transform-origin:0 50%}
+  .st{position:absolute;top:700px;width:224px;background:var(--card);border-radius:14px;
+      padding:26px 18px;text-align:center;box-shadow:0 14px 40px rgba(74,68,65,.10)}
+  .st h4{margin:0;font-family:var(--disp);font-weight:700;font-size:28px;color:var(--ink)}
+  .st p{margin:6px 0 0;font-size:17px;color:var(--ink2)}
+  .st .n{display:block;font-family:var(--mono);font-size:15px;color:var(--accent-deep);margin-bottom:8px}
+
+  /* Zone 3 — 證據 */
+  .fb{position:absolute;left:120px;top:512px;width:1010px;background:rgba(255,255,255,.97);
+      border-radius:18px;padding:34px 44px;box-shadow:0 34px 90px rgba(30,26,24,.42)}
+  .fb .cap{font-family:var(--body);font-size:19px;letter-spacing:.16em;color:var(--accent-deep);
+           text-transform:uppercase;font-weight:600}
+  .fb h3{margin:10px 0 14px;font-family:var(--disp);font-weight:700;font-size:36px;color:var(--ink)}
+  .fb .body{font-size:21px;line-height:1.7;color:var(--ink2)}
+  .srcbox{margin-top:22px;border-top:1.5px solid rgba(215,204,200,.7);padding-top:24px}
+  .srcbox .lab{font-size:16px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep);
+               font-weight:600;margin-bottom:12px}
+  .src{display:flex;align-items:baseline;gap:14px;margin-bottom:9px;font-size:20px;color:var(--ink)}
+  .src i{font-style:normal;font-family:var(--mono);font-size:16px;color:var(--accent-deep);
+         background:var(--accent-soft);border-radius:6px;padding:3px 9px}
+  .src em{font-style:normal;font-size:18px;color:var(--ink2)}
+  .meta{position:absolute;left:1330px;top:566px;width:420px;font-family:var(--mono);
+        font-size:21px;line-height:2.0;color:#CFC4BD}
+  .meta b{color:#E8C9A0;font-weight:600}
+  .meta .k{color:#BDB2AB}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="hero" data-start="0" data-width="1920" data-height="1080" data-duration="12">
+  <div id="world">
+
+    <!-- ═══ Zone 1：臨床資訊的混沌 ═══ -->
+    <div class="zone" id="z1">
+      <div class="frag"        id="f1"  style="left:190px;  top:600px">62 歲男性・突發胸痛</div>
+      <div class="frag mono"   id="f2"  style="left:760px;  top:562px">BP 162/98　HR 96</div>
+      <div class="frag dim"    id="f3"  style="left:1290px; top:626px">冒冷汗</div>
+      <div class="frag"        id="f4"  style="left:300px;  top:706px">壓迫性・放射至左臂</div>
+      <div class="frag dim"    id="f5"  style="left:980px;  top:678px">NTG 部分緩解</div>
+      <div class="frag mono"   id="f6"  style="left:1440px; top:744px">SpO₂ 96%</div>
+      <div class="frag"        id="f7"  style="left:150px;  top:822px">高血壓・糖尿病・菸史</div>
+      <div class="frag dim"    id="f8"  style="left:820px;  top:800px">父親 55 歲心肌梗塞</div>
+      <div class="frag mono"   id="f9"  style="left:1330px; top:864px">Troponin ?</div>
+      <div class="frag dim"    id="f10" style="left:520px;  top:930px">持續 2 小時未緩解</div>
+      <div class="frag"        id="f11" style="left:1080px; top:918px">must-not-miss？</div>
+    </div>
+
+    <!-- ═══ Zone 2：六站結構 ═══ -->
+    <div class="zone" id="z2">
+      <div class="rail" id="rail"></div>
+      <div class="st" id="st1" style="left:110px"><span class="n">01</span><h4>案例</h4><p>AI 生成情境</p></div>
+      <div class="st" id="st2" style="left:404px"><span class="n">02</span><h4>系統選擇</h4><p>評估方向</p></div>
+      <div class="st" id="st3" style="left:698px"><span class="n">03</span><h4>問診</h4><p>LQQOPERA</p></div>
+      <div class="st" id="st4" style="left:992px"><span class="n">04</span><h4>身體評估</h4><p>八大系統</p></div>
+      <div class="st" id="st5" style="left:1286px"><span class="n">05</span><h4>鑑別診斷</h4><p>排序推理</p></div>
+      <div class="st" id="st6" style="left:1580px"><span class="n">06</span><h4>反思</h4><p>結構化回饋</p></div>
+    </div>
+
+    <!-- ═══ Zone 3：證據 ═══ -->
+    <div class="zone" id="z3">
+      <div class="fb" id="fb">
+        <div class="cap">AI 回饋</div>
+        <h3>第 1 優先診斷：急性冠心症</h3>
+        <div class="body">
+          多重危險因子合併靜態下發作之壓迫性胸痛，放射至左臂並伴冒冷汗，
+          NTG 僅部分緩解且持續逾兩小時——臨床高度懷疑 NSTEMI，應立即安排
+          12 導程心電圖與心肌酵素。
+        </div>
+        <div class="srcbox">
+          <div class="lab">來源標註　Evidence Sources</div>
+          <div class="src" id="sc1"><i>1</i>Acute Coronary Syndrome<em>Evaluation</em></div>
+          <div class="src" id="sc2"><i>2</i>Unstable Angina<em>Differential Diagnosis</em></div>
+          <div class="src" id="sc3"><i>3</i>Posterior Myocardial Infarction<em>Clinical Significance</em></div>
+        </div>
+      </div>
+      <div class="meta" id="meta">
+        <div><span class="k">kb_version:</span></div>
+        <div><b>statpearls_rag@2026.07.11</b></div>
+        <div><b>nhi_kb@2026.06.23</b></div>
+        <div style="height:14px"></div>
+        <div><span class="k">llm_model:</span> claude-sonnet-5</div>
+        <div><span class="k">τ (拒答閾值):</span> 0.30</div>
+        <div><span class="k">evidence_grounded:</span> <b>true</b></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // 單一連續運鏡：攝影機自左至右穿過三個區域，全程無剪接（scrub 友善）
+  const tl = gsap.timeline({ paused: true });
+
+  // 主鏡頭：0 → -3840px（等速偏緩進緩出，避免 scrub 時首尾抖動）
+  tl.fromTo("#world", { x: 0 }, { x: -3840, duration: 12, ease: "none" }, 0);
+
+  // Zone 1 碎片：極慢漂移（各自不同相位，全程持續，無循環）
+  const drift = [
+    ["#f1", 26, -14], ["#f2", -18, 20], ["#f3", 22, 16], ["#f4", -24, -12],
+    ["#f5", 16, 22], ["#f6", -20, -18], ["#f7", 24, 14], ["#f8", -14, -22],
+    ["#f9", 18, 20], ["#f10", -22, 16], ["#f11", 20, -16],
+  ];
+  drift.forEach(([sel, dx, dy], i) => {
+    tl.fromTo(sel, { x: 0, y: 0, opacity: 0 },
+      { opacity: 1, duration: 0.5, ease: "power1.out" }, 0.1 + i * 0.06);
+    tl.fromTo(sel, { x: 0, y: 0 },
+      { x: dx, y: dy, duration: 11.4, ease: "none" }, 0.3);
+  });
+  // 碎片在攝影機離開前淡出（暗示資訊被收束）
+  tl.to("#z1 .frag", { opacity: 0, duration: 1.0, ease: "power1.in", stagger: 0.04 }, 3.0);
+
+  // Zone 2：軌道畫出 + 六站依序落位（攝影機約在 3.6–7.2s 經過）
+  tl.fromTo("#rail", { scaleX: 0 }, { scaleX: 1, duration: 2.2, ease: "none" }, 2.2);
+  ["#st1","#st2","#st3","#st4","#st5","#st6"].forEach((sel, i) => {
+    tl.fromTo(sel, { y: 26, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.55, ease: "power2.out" }, 2.4 + i * 0.30);
+  });
+  // 鑑別診斷站（第 5 站）微微強調——它是第三區的主題
+  tl.fromTo("#st5", { scale: 1 }, { scale: 1.06, duration: 1.2, ease: "power1.inOut" }, 6.2);
+
+  // Zone 3：回饋卡浮現 + 來源逐筆列出 + 治理欄位（攝影機約在 7.6–12s）
+  tl.fromTo("#fb", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1.0, ease: "power2.out" }, 7.6);
+  tl.fromTo("#sc1", { x: -16, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 8.9);
+  tl.fromTo("#sc2", { x: -16, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 9.25);
+  tl.fromTo("#sc3", { x: -16, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 9.6);
+  tl.fromTo("#meta", { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power1.out" }, 9.9);
+
+  // 收尾：極輕推近（給落地頁最後一段一點縱深）
+  tl.fromTo("#world", { scale: 1 }, { scale: 1.05, duration: 4.0, ease: "power1.inOut",
+    transformOrigin: "78% 50%" }, 8.0);
+
+  window.__timelines["hero"] = tl;
+</script>
+</body>
+</html>

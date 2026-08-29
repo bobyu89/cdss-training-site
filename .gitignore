@@ -1,0 +1,18 @@
+# 驗收截圖（本機產物，可由 shoot.py 重生）
+shots/
+
+# HyperFrames 中間產物（英雄影片成品已在 assets/hero.mp4）
+hero/renders/
+hero/snapshots/
+hero/.hyperframes/
+hero/node_modules/
+
+# 編碼測試殘留
+assets/hero-raw.mp4
+
+# 本機工具環境
+.tools/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
