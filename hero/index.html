@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1920, height=1080" />
 <title>cdss-training landing hero — 混沌到證據</title>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
@@ -167,6 +167,7 @@
   tl.fromTo("#world", { scale: 1 }, { scale: 1.05, duration: 4.0, ease: "power1.inOut",
     transformOrigin: "78% 50%" }, 8.0);
 
+  window.__timelines = window.__timelines || {};
   window.__timelines["hero"] = tl;
 </script>
 </body>
